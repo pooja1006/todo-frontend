@@ -1,14 +1,19 @@
 import axios from "axios";
 
-const taskapi =  axios.create({
-    baseURL : "http://localhost:4000/tasks"
-})
+const API_URL =
+  window.location.hostname === 'localhost'
+    ? 'http://localhost:8080'
+    : process.env.REACT_APP_API_URL;
+
+const taskapi = axios.create({
+  baseURL: `${API_URL}/tasks`
+});
 
 export const getAllTasks = async () => {
     const token = localStorage.getItem('token'); 
     const response = await taskapi.get('/',{
         headers: {
-            Authorization: `Bearer ${token}` // same as Postman Bearer token
+            Authorization: `Bearer ${token}` 
         }
     });
     return response.data
